@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Murid Baru</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f8;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2a9d8f;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #264653;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background: #2a9d8f;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #21867a;
+        }
+        .result {
+            background: #e9f5f4;
+            border-left: 4px solid #2a9d8f;
+            padding: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        @media (max-width: 500px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pendaftaran Murid Baru</h1>
+    </header>
+    <div class="container">
+        <h2>Formulir Pendaftaran</h2>
+        <form id="formPendaftaran">
+            <label>Nama Lengkap:</label>
+            <input type="text" id="nama" required>
+
+            <label>Jenis Kelamin:</label>
+            <select id="jk" required>
+                <option value="">Pilih</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+
+            <label>Tanggal Lahir:</label>
+            <input type="date" id="tgl" required>
+
+            <label>Alamat:</label>
+            <input type="text" id="alamat" required>
+
+            <label>Asal Sekolah:</label>
+            <input type="text" id="asal" required>
+
+            <button type="submit">Daftar</button>
+        </form>
+
+        <div class="result" id="hasil">
+            <h3>Data Pendaftaran:</h3>
+            <p id="output"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("formPendaftaran").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            let nama = document.getElementById("nama").value;
+            let jk = document.getElementById("jk").value;
+            let tgl = document.getElementById("tgl").value;
+            let alamat = document.getElementById("alamat").value;
+            let asal = document.getElementById("asal").value;
+
+            let outputText = `
+                Nama Lengkap: ${nama} <br>
+                Jenis Kelamin: ${jk} <br>
+                Tanggal Lahir: ${tgl} <br>
+                Alamat: ${alamat} <br>
+                Asal Sekolah: ${asal}
+            `;
+
+            document.getElementById("output").innerHTML = outputText;
+            document.getElementById("hasil").style.display = "block";
+
+            document.getElementById("formPendaftaran").reset();
+        });
+    </script>
+</body>
+</html>
